@@ -23,10 +23,9 @@
 }
 
 .imageFrame {
-  padding: 10px;
-  border-radius: 28px;
-  background: linear-gradient(160deg, rgba(124, 92, 255, 0.45), rgba(34, 211, 238, 0.25) 60%, rgba(255, 255, 255, 0.06));
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+  padding: 0;
+  background: none;
+  box-shadow: none;
   transition: transform 0.4s ease;
 }
 

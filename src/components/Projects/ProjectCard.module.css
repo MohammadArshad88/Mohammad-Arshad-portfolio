@@ -22,15 +22,45 @@
     0 0 50px rgba(124, 92, 255, 0.18);
 }
 
-/* Animated flow header — every project card, not a stock image */
+/* Header graphic wrapper — the background tint is per project */
 .graphicWrap {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(420px 160px at 20% 0%, rgba(124, 92, 255, 0.3), transparent 70%),
-    radial-gradient(420px 160px at 85% 100%, rgba(34, 211, 238, 0.24), transparent 70%),
-    #0a0e22;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.graphicAgent {
+  background:
+    radial-gradient(420px 160px at 20% 0%, rgba(124, 92, 255, 0.35), transparent 70%),
+    radial-gradient(420px 160px at 85% 100%, rgba(34, 211, 238, 0.28), transparent 70%),
+    #0a0e22;
+}
+
+.graphicFlight {
+  background:
+    radial-gradient(420px 160px at 15% 100%, rgba(245, 158, 11, 0.32), transparent 70%),
+    radial-gradient(380px 150px at 90% 0%, rgba(249, 115, 22, 0.22), transparent 70%),
+    #160f06;
+}
+
+.graphicLinux {
+  background:
+    radial-gradient(420px 160px at 50% 0%, rgba(34, 197, 94, 0.22), transparent 70%),
+    #071009;
+}
+
+.graphicEco {
+  background:
+    radial-gradient(420px 170px at 12% 20%, rgba(16, 185, 129, 0.3), transparent 70%),
+    radial-gradient(380px 150px at 90% 90%, rgba(52, 211, 153, 0.2), transparent 70%),
+    #06130f;
+}
+
+.graphicCapture {
+  background:
+    radial-gradient(420px 160px at 50% 50%, rgba(244, 63, 94, 0.22), transparent 75%),
+    radial-gradient(380px 150px at 90% 0%, rgba(251, 113, 133, 0.16), transparent 70%),
+    #160a0e;
 }
 
 /* Featured card — AgentWorks */
@@ -48,10 +78,6 @@
 .featuredGraphic {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(420px 160px at 20% 0%, rgba(124, 92, 255, 0.35), transparent 70%),
-    radial-gradient(420px 160px at 85% 100%, rgba(34, 211, 238, 0.28), transparent 70%),
-    #0a0e22;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -71,36 +97,137 @@
   box-shadow: 0 8px 24px rgba(124, 92, 255, 0.5);
 }
 
-.flowGraphic {
+.graphicSvg {
   display: block;
   width: 100%;
   height: 200px;
 }
 
-.flowLine {
-  stroke-dasharray: 6 6;
-  animation: flowDash 1.6s linear infinite;
+/* --- AgentWorks: orbiting core --- */
+.orbitSpinSlow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitSpin 24s linear infinite;
 }
 
-.flowPulse {
-  animation: pulseTravel 3.2s linear infinite;
+.orbitSpinFast {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitSpin 14s linear infinite reverse;
 }
 
-.flowLabel {
+.corePulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: corePulse 2.4s ease-in-out infinite;
+}
+
+.satLabel text {
   fill: #eef2ff;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: var(--font-display);
+}
+
+/* --- Flight price: chart --- */
+.barGrow {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transform: scaleY(0);
+  animation: barGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.chartDraw {
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+  animation: chartDraw 1.8s 0.5s ease forwards;
+}
+
+.pricePulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pricePulse 1.8s ease-in-out infinite;
+}
+
+.chartTag {
+  fill: #fde68a;
   font-size: 13px;
   font-weight: 700;
   font-family: var(--font-display);
 }
 
-.flowSub {
-  fill: #9aa7c7;
-  font-size: 10.5px;
-  font-family: var(--font-roboto);
+/* --- Linux: terminal --- */
+.termTitle {
+  fill: #86efac;
+  font-size: 12px;
+  font-family: monospace;
 }
 
-.flowIcon {
-  opacity: 0.9;
+.termLine {
+  fill: #4ade80;
+  font-size: 13px;
+  font-family: monospace;
+}
+
+.termOut1,
+.termOut2 {
+  opacity: 0;
+  animation: lineFade 0.6s ease forwards;
+}
+
+.termOut1 {
+  animation-delay: 0.7s;
+}
+
+.termOut2 {
+  animation-delay: 1.4s;
+}
+
+.termCursor {
+  animation: cursorBlink 1s step-end infinite;
+}
+
+/* --- EcoEcho: nature scan --- */
+.leafSway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: leafSway 4s ease-in-out infinite;
+}
+
+.scanSweep {
+  animation: scanSweep 2.8s ease-in-out infinite;
+}
+
+.ecoTag {
+  fill: #a7f3d0;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: var(--font-display);
+}
+
+/* --- Capturing perpetrators: viewfinder --- */
+.recBlink {
+  animation: recBlink 1.2s step-end infinite;
+}
+
+.captureRec {
+  fill: #fda4af;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-family: var(--font-display);
+}
+
+.scanBox {
+  animation: scanBox 2.4s ease-in-out infinite;
+}
+
+.captureTag {
+  fill: #fda4af;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  font-family: var(--font-display);
 }
 
 @keyframes featuredBorder {
@@ -117,25 +244,116 @@
   }
 }
 
-@keyframes flowDash {
+@keyframes orbitSpin {
   to {
-    stroke-dashoffset: -24;
+    transform: rotate(360deg);
   }
 }
 
-@keyframes pulseTravel {
-  from {
-    transform: translateX(0);
+@keyframes corePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.28);
+    opacity: 0.08;
+  }
+}
+
+@keyframes barGrow {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes chartDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pricePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.7);
+    opacity: 0.45;
+  }
+}
+
+@keyframes lineFade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cursorBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
     opacity: 0;
   }
-  10% {
+}
+
+@keyframes leafSway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  12% {
     opacity: 1;
   }
-  90% {
+  75% {
+    transform: translateY(118px);
     opacity: 1;
   }
-  to {
-    transform: translateX(442px);
+  100% {
+    transform: translateY(118px);
+    opacity: 0;
+  }
+}
+
+@keyframes recBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes scanBox {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(93px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(93px);
     opacity: 0;
   }
 }
@@ -217,15 +435,39 @@
 }
 
 @media screen and (max-width: 830px) {
-  .flowGraphic {
+  .graphicSvg {
     height: 170px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .featured,
-  .flowLine,
-  .flowPulse {
+  .orbitSpinSlow,
+  .orbitSpinFast,
+  .corePulse,
+  .barGrow,
+  .chartDraw,
+  .pricePulse,
+  .termOut1,
+  .termOut2,
+  .termCursor,
+  .leafSway,
+  .scanSweep,
+  .recBlink,
+  .scanBox {
     animation: none;
+  }
+
+  .barGrow {
+    transform: none;
+  }
+
+  .chartDraw {
+    stroke-dashoffset: 0;
+  }
+
+  .termOut1,
+  .termOut2 {
+    opacity: 1;
   }
 }
