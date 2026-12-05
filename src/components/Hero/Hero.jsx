@@ -4,6 +4,25 @@ import styles from "./Hero.module.css";
 import { getImageUrl } from "../../utils";
 import { Reveal } from "../../hooks/useReveal";
 
+const AgentBot = () => (
+  <svg
+    className={styles.botSvg}
+    viewBox="0 0 96 96"
+    role="img"
+    aria-label="A small animated agent character"
+  >
+    <line x1="48" y1="14" x2="48" y2="26" stroke="#7c5cff" strokeWidth="3" strokeLinecap="round" />
+    <circle className={styles.botAntenna} cx="48" cy="10" r="5" fill="#22d3ee" />
+    <rect x="18" y="26" width="60" height="46" rx="16" fill="#131a33" stroke="#7c5cff" strokeWidth="2" />
+    <g className={styles.botEyes} fill="#22d3ee">
+      <circle cx="36" cy="46" r="5" />
+      <circle cx="60" cy="46" r="5" />
+    </g>
+    <path d="M38 58 q10 8 20 0" fill="none" stroke="#a78bfa" strokeWidth="2.5" strokeLinecap="round" />
+    <rect x="34" y="76" width="28" height="8" rx="4" fill="#7c5cff" />
+  </svg>
+);
+
 export const Hero = () => {
   return (
     <section className={styles.container}>
@@ -41,6 +60,26 @@ export const Hero = () => {
             alt="Hero image of me"
             className={styles.heroImg}
           />
+        </div>
+        <div className={styles.orbit} aria-hidden="true">
+          <span className={`${styles.orbitDot} ${styles.orbitDotOne}`} />
+          <span className={`${styles.orbitDot} ${styles.orbitDotTwo}`} />
+          <span className={`${styles.orbitDot} ${styles.orbitDotThree}`} />
+        </div>
+        <span className={`${styles.chip} ${styles.chipPlanner}`} aria-hidden="true">
+          Planner
+        </span>
+        <span className={`${styles.chip} ${styles.chipRetrieval}`} aria-hidden="true">
+          Retrieval
+        </span>
+        <span className={`${styles.chip} ${styles.chipExecutor}`} aria-hidden="true">
+          Executor
+        </span>
+        <span className={`${styles.chip} ${styles.chipReviewer}`} aria-hidden="true">
+          Reviewer ✓
+        </span>
+        <div className={styles.bot} aria-hidden="true">
+          <AgentBot />
         </div>
       </Reveal>
       <div className={styles.topBlur} />
