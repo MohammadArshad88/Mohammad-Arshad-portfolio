@@ -6,17 +6,11 @@
   z-index: 1;
 }
 
-.featured {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
-  margin-bottom: 28px;
-}
-
+/* Every project is a wide card, stacked one after another — no grid. */
 .projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
   align-items: stretch;
 }
 
@@ -26,6 +20,6 @@
   }
 
   .projects {
-    grid-template-columns: 1fr;
+    gap: 28px;
   }
 }
