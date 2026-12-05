@@ -1,15 +1,23 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import styles from "./Navbar.module.css";
 import { getImageUrl } from "../../utils";
 
 export const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <nav className={styles.navbar}>
-      <a className={styles.title} href="/">
-        Portfolio
+    <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}>
+      <a className={styles.title} href="/" aria-label="Home">
+        <span className={styles.logoMark}>&lt;/&gt;</span>
       </a>
       <div className={styles.menu}>
         <img
@@ -36,7 +44,9 @@ export const Navbar = () => {
             <a href="#projects">Projects</a>
           </li>
           <li>
-            <a href="#contact">Contact</a>
+            <a href="#contact" className={styles.contactLink}>
+              Contact
+            </a>
           </li>
         </ul>
       </div>

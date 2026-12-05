@@ -1,64 +1,112 @@
 @import "../../vars.css";
 
 .container {
-  color: var(--color-text);
-  margin-top: 120px;
-  background-color: var(--color-secondary);
+  position: relative;
+  padding: 32px 6% 48px;
+  z-index: 1;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
   display: flex;
-  flex-direction: row;
-  justify-content: space-evenly;
-  width: 100vw;
-  padding: 58px 10%;
-  gap: 10px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 34px;
+  padding: 56px 5%;
+  border-radius: 32px;
+  background:
+    radial-gradient(ellipse 70% 90% at 50% -20%, rgba(124, 92, 255, 0.3), transparent 60%),
+    var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: var(--gradient);
+  opacity: 0.8;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
 }
 
 .text h2 {
-  font-size: 80px;
-  font-weight: 700;
-  letter-spacing: 4px;
+  font-size: clamp(30px, 4.5vw, 46px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .text p {
-  font-size: 40px;
-  font-weight: 400;
-  letter-spacing: 2px;
+  font-size: 18px;
+  color: var(--color-muted);
+  font-family: var(--font-roboto);
 }
 
 .links {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  gap: 16px;
   list-style: none;
-  gap: 26px;
+  align-items: center;
 }
 
 .link {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 14px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.link:hover {
+  transform: translateY(-3px);
+  border-color: rgba(34, 211, 238, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.link img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
 }
 
 .link a {
   color: var(--color-text);
   text-decoration: none;
-  font-size: 30px;
-  font-weight: 400;
-  letter-spacing: 1.5px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--font-roboto);
+  word-break: break-all;
+}
+
+.footerNote {
+  font-size: 13px;
+  color: var(--color-faint);
 }
 
 @media screen and (max-width: 830px) {
   .container {
-    flex-direction: column;
-    gap: 23px;
+    padding: 24px 5% 40px;
   }
 
-  .text {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .links {
-    align-items: center;
+  .card {
+    padding: 40px 6%;
   }
 }

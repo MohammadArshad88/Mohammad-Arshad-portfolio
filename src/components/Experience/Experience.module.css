@@ -1,81 +1,152 @@
 @import "../../vars.css";
 
 .container {
-  color: var(--color-text);
-  margin-top: 79px;
-  margin-left: 10%;
-  margin-right: 10%;
-}
-
-.title {
-  color: var(--color-text);
-  font-size: 35px;
-  font-weight: 700;
-  letter-spacing: 1.75px;
-  text-transform: uppercase;
+  position: relative;
+  padding: 64px 6%;
+  z-index: 1;
 }
 
 .content {
   display: flex;
   flex-direction: row;
   justify-content: space-evenly;
-  margin-top: 14px;
+  gap: 56px;
 }
 
 .skills {
-  width: 45%;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 37px;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 14px;
+  align-content: start;
 }
 
 .skill {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
+  padding: 18px 10px 15px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.skill:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
 .skillImageContainer {
-  background-color: var(--color-secondary);
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 120px;
-  height: 120px;
+  width: 64px;
+  height: 64px;
+  padding: 12px;
 }
 
 .skillImageContainer img {
-  width: 75px;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .skill p {
-  font-size: 25px;
+  font-size: 14px;
+  font-weight: 600;
   font-family: var(--font-roboto);
-  font-weight: 500;
+  text-align: center;
 }
 
+/* Timeline — no straight line. Each role is a glass card with a
+   glowing gradient node on its edge and a gradient border. */
 .history {
-  width: 45%;
+  flex: 1.15;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 26px;
+  list-style: none;
+  position: relative;
+  padding-left: 14px;
 }
 
 .historyItem {
+  position: relative;
   display: flex;
   flex-direction: row;
-  align-items: center;
-  gap: 17px;
-  background: #19376d;
-  background: linear-gradient(90deg, #19376d 0%, rgba(25, 55, 109, 0) 100%);
-  border-radius: 10px;
-  padding: 24px;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(rgba(10, 13, 28, 0.92), rgba(10, 13, 28, 0.92)) padding-box,
+    var(--gradient) border-box;
+  border: 1px solid transparent;
+  backdrop-filter: blur(8px);
+  list-style: none;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.historyItem:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(124, 92, 255, 0.16);
+}
+
+/* Glowing timeline node on the card's edge */
+.historyItem::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 34px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--gradient);
+  border: 2px solid #05070f;
+  box-shadow:
+    0 0 0 4px rgba(124, 92, 255, 0.18),
+    0 0 18px rgba(34, 211, 238, 0.8);
+  animation: nodeGlow 2.6s ease-in-out infinite;
+}
+
+/* Soft sweep of light across the card on hover */
+.historyItem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(105deg, transparent 40%, rgba(124, 92, 255, 0.12) 50%, transparent 60%);
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  transition: background-position 0.9s ease;
+  pointer-events: none;
+}
+
+.historyItem:hover::after {
+  background-position: -120% 0;
 }
 
 .historyItem img {
-  width: 50px;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 12px;
+  padding: 6px;
 }
 
 .historyItemDetails {
@@ -83,38 +154,82 @@
 }
 
 .historyItemDetails h3 {
-  font-size: 30px;
-  font-weight: 500;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 4px;
 }
 
-.historyItemDetails p {
-  font-size: 20px;
-  font-weight: 300;
+.historyItemDetails > p {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+  margin-bottom: 14px;
 }
 
 .historyItemDetails ul {
-  margin-top: 6px;
-  list-style-position: inside;
-  font-size: 25px;
-  list-style-type: disc;
-  margin-left: 17px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.historyItemDetails ul li {
+  position: relative;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-muted);
+  padding-left: 18px;
+}
+
+.historyItemDetails ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gradient);
+}
+
+@keyframes nodeGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 4px rgba(124, 92, 255, 0.18),
+      0 0 12px rgba(34, 211, 238, 0.5);
+  }
+  50% {
+    box-shadow:
+      0 0 0 7px rgba(124, 92, 255, 0.1),
+      0 0 26px rgba(34, 211, 238, 0.95);
+  }
 }
 
 @media screen and (max-width: 830px) {
+  .container {
+    padding: 48px 5%;
+  }
+
   .content {
     flex-direction: column;
-    align-items: center;
-    gap: 34px;
+    align-items: stretch;
+    gap: 40px;
   }
 
-  .skills {
-    width: 100%;
-    flex-direction: row;
-    justify-content: center;
+  .historyItem {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .historyItem::before {
+    animation: none;
   }
 
-  .history {
-    width: 100%;
-    gap: 9px;
+  .historyItem::after {
+    transition: none;
   }
 }
