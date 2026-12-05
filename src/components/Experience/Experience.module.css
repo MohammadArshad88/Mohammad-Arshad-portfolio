@@ -66,6 +66,8 @@
   text-align: center;
 }
 
+/* Timeline — no straight line. Each role is a glass card with a
+   glowing gradient node on its edge and a gradient border. */
 .history {
   flex: 1.15;
   display: flex;
@@ -73,29 +75,21 @@
   gap: 26px;
   list-style: none;
   position: relative;
-  padding-left: 8px;
-}
-
-.history::before {
-  content: "";
-  position: absolute;
-  left: 34px;
-  top: 12px;
-  bottom: 12px;
-  width: 2px;
-  background: linear-gradient(180deg, #7c5cff, #22d3ee, transparent);
-  opacity: 0.5;
+  padding-left: 14px;
 }
 
 .historyItem {
+  position: relative;
   display: flex;
   flex-direction: row;
   align-items: flex-start;
   gap: 22px;
   padding: 28px;
   border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background:
+    linear-gradient(rgba(10, 13, 28, 0.92), rgba(10, 13, 28, 0.92)) padding-box,
+    var(--gradient) border-box;
+  border: 1px solid transparent;
   backdrop-filter: blur(8px);
   list-style: none;
   transition:
@@ -106,8 +100,43 @@
 
 .historyItem:hover {
   transform: translateY(-4px);
-  border-color: rgba(124, 92, 255, 0.45);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(124, 92, 255, 0.16);
+}
+
+/* Glowing timeline node on the card's edge */
+.historyItem::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 34px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--gradient);
+  border: 2px solid #05070f;
+  box-shadow:
+    0 0 0 4px rgba(124, 92, 255, 0.18),
+    0 0 18px rgba(34, 211, 238, 0.8);
+  animation: nodeGlow 2.6s ease-in-out infinite;
+}
+
+/* Soft sweep of light across the card on hover */
+.historyItem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(105deg, transparent 40%, rgba(124, 92, 255, 0.12) 50%, transparent 60%);
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  transition: background-position 0.9s ease;
+  pointer-events: none;
+}
+
+.historyItem:hover::after {
+  background-position: -120% 0;
 }
 
 .historyItem img {
@@ -165,6 +194,20 @@
   background: var(--gradient);
 }
 
+@keyframes nodeGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 4px rgba(124, 92, 255, 0.18),
+      0 0 12px rgba(34, 211, 238, 0.5);
+  }
+  50% {
+    box-shadow:
+      0 0 0 7px rgba(124, 92, 255, 0.1),
+      0 0 26px rgba(34, 211, 238, 0.95);
+  }
+}
+
 @media screen and (max-width: 830px) {
   .container {
     padding: 80px 5%;
@@ -176,11 +219,17 @@
     gap: 40px;
   }
 
-  .history::before {
-    display: none;
-  }
-
   .historyItem {
     padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .historyItem::before {
+    animation: none;
+  }
+
+  .historyItem::after {
+    transition: none;
   }
 }
