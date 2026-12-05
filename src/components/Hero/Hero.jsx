@@ -3,6 +3,7 @@ import React from "react";
 import styles from "./Hero.module.css";
 import { getImageUrl } from "../../utils";
 import { Reveal } from "../../hooks/useReveal";
+import { SectionNav } from "../SectionNav/SectionNav";
 
 const AgentBot = () => (
   <svg
@@ -25,68 +26,66 @@ const AgentBot = () => (
 
 export const Hero = () => {
   return (
-    <section className={styles.container}>
-      <div className={styles.content}>
-        <Reveal>
-          <p className={styles.eyebrow}>Mohammad Arshad — Portfolio</p>
-          <h1 className={styles.title}>
-            Hi, I&apos;m <span className={styles.gradient}>Arshad</span>
-          </h1>
-          <p className={styles.description}>
-            I&apos;m a developer with over 2 years of experience in Web
-            Technologies and frameworks using Java and Python. I like breaking
-            down complex problems into simple codes.
-          </p>
-          <p className={styles.subNote}>
-            Reach out if you&apos;d like to know more!
-          </p>
-          <div className={styles.actions}>
-            <a
-              href="mailto:mdaarshad777@gmail.com"
-              className={styles.contactBtn}
-            >
-              Contact Me
-            </a>
-            <a href="#projects" className={styles.projectsBtn}>
-              View Projects →
-            </a>
-          </div>
-        </Reveal>
-      </div>
-      <Reveal delay={150} className={styles.imageWrap}>
-        <div className={styles.imageFrame}>
+    <section className={styles.container} id="hero">
+      <div className={styles.heroRow}>
+        <div className={styles.content}>
+          <Reveal>
+            <p className={styles.eyebrow}>Mohammad Arshad — Portfolio</p>
+            <h1 className={styles.title}>
+              Hi, I&apos;m <span className={styles.gradient}>Arshad</span>
+            </h1>
+            <p className={styles.description}>
+              I&apos;m a developer with over 2 years of experience in Web
+              Technologies and frameworks using Java and Python. I like breaking
+              down complex problems into simple codes.
+            </p>
+            <p className={styles.subNote}>
+              Reach out if you&apos;d like to know more!
+            </p>
+            <div className={styles.actions}>
+              <a
+                href="mailto:mdaarshad777@gmail.com"
+                className={styles.contactBtn}
+              >
+                Contact Me
+              </a>
+              <a href="#projects" className={styles.projectsBtn}>
+                View Projects →
+              </a>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal delay={150} className={styles.imageWrap}>
           <img
             src={getImageUrl("hero/Hero.png")}
             alt="Hero image of me"
             className={styles.heroImg}
           />
-        </div>
-        <div className={styles.orbit} aria-hidden="true">
-          <span className={`${styles.orbitDot} ${styles.orbitDotOne}`} />
-          <span className={`${styles.orbitDot} ${styles.orbitDotTwo}`} />
-          <span className={`${styles.orbitDot} ${styles.orbitDotThree}`} />
-        </div>
-        <span className={`${styles.chip} ${styles.chipPlanner}`} aria-hidden="true">
-          Planner
-        </span>
-        <span className={`${styles.chip} ${styles.chipRetrieval}`} aria-hidden="true">
-          Retrieval
-        </span>
-        <span className={`${styles.chip} ${styles.chipExecutor}`} aria-hidden="true">
-          Executor
-        </span>
-        <span className={`${styles.chip} ${styles.chipReviewer}`} aria-hidden="true">
-          Reviewer ✓
-        </span>
-        <div className={styles.bot} aria-hidden="true">
-          <AgentBot />
-        </div>
-      </Reveal>
+          <div className={styles.orbit} aria-hidden="true">
+            <span className={`${styles.orbitDot} ${styles.orbitDotOne}`} />
+            <span className={`${styles.orbitDot} ${styles.orbitDotTwo}`} />
+            <span className={`${styles.orbitDot} ${styles.orbitDotThree}`} />
+          </div>
+          <span className={`${styles.chip} ${styles.chipPlanner}`} aria-hidden="true">
+            Planner
+          </span>
+          <span className={`${styles.chip} ${styles.chipRetrieval}`} aria-hidden="true">
+            Retrieval
+          </span>
+          <span className={`${styles.chip} ${styles.chipExecutor}`} aria-hidden="true">
+            Executor
+          </span>
+          <span className={`${styles.chip} ${styles.chipReviewer}`} aria-hidden="true">
+            Reviewer ✓
+          </span>
+          <div className={styles.bot} aria-hidden="true">
+            <AgentBot />
+          </div>
+        </Reveal>
+      </div>
       <div className={styles.topBlur} />
       <div className={styles.bottomBlur} />
-      <a href="#about" className={styles.scrollHint} aria-label="Scroll to about">
-        <span />
-      </a>
+      <SectionNav next={{ href: "#about", label: "About" }} />
     </section>
   );
 };

@@ -3,6 +3,7 @@ import React from "react";
 import styles from "./Contact.module.css";
 import { getImageUrl } from "../../utils";
 import { Reveal } from "../../hooks/useReveal";
+import { SectionNav } from "../SectionNav/SectionNav";
 
 export const Contact = () => {
   return (
@@ -45,6 +46,7 @@ export const Contact = () => {
           </p>
         </div>
       </Reveal>
+      <SectionNav prev={{ href: "#projects", label: "Projects" }} />
     </footer>
   );
 };

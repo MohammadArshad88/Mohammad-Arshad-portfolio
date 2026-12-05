@@ -5,6 +5,7 @@ import styles from "./Projects.module.css";
 import projects from "../../data/projects.json";
 import { ProjectCard } from "./ProjectCard";
 import { Reveal } from "../../hooks/useReveal";
+import { SectionNav } from "../SectionNav/SectionNav";
 
 export const Projects = () => {
   const featured = projects.filter((project) => project.featured);
@@ -38,6 +39,10 @@ export const Projects = () => {
           );
         })}
       </div>
+      <SectionNav
+        prev={{ href: "#experience", label: "Experience" }}
+        next={{ href: "#contact", label: "Contact" }}
+      />
     </section>
   );
 };

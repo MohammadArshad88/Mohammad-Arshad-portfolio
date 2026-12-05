@@ -22,21 +22,15 @@
     0 0 50px rgba(124, 92, 255, 0.18);
 }
 
-.imageWrap {
+/* Animated flow header — every project card, not a stock image */
+.graphicWrap {
+  position: relative;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.container:hover .image {
-  transform: scale(1.06);
+  background:
+    radial-gradient(420px 160px at 20% 0%, rgba(124, 92, 255, 0.3), transparent 70%),
+    radial-gradient(420px 160px at 85% 100%, rgba(34, 211, 238, 0.24), transparent 70%),
+    #0a0e22;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Featured card — AgentWorks */
@@ -77,7 +71,7 @@
   box-shadow: 0 8px 24px rgba(124, 92, 255, 0.5);
 }
 
-.agentGraphic {
+.flowGraphic {
   display: block;
   width: 100%;
   height: 200px;
@@ -220,6 +214,12 @@
   background: var(--gradient);
   border-color: transparent;
   transform: translateY(-2px);
+}
+
+@media screen and (max-width: 830px) {
+  .flowGraphic {
+    height: 170px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

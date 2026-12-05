@@ -5,6 +5,7 @@ import skills from "../../data/skills.json";
 import history from "../../data/history.json";
 import { getImageUrl } from "../../utils";
 import { Reveal } from "../../hooks/useReveal";
+import { SectionNav } from "../SectionNav/SectionNav";
 
 export const Experience = () => {
   return (
@@ -54,6 +55,10 @@ export const Experience = () => {
           })}
         </ul>
       </div>
+      <SectionNav
+        prev={{ href: "#about", label: "About" }}
+        next={{ href: "#projects", label: "Projects" }}
+      />
     </section>
   );
 };
