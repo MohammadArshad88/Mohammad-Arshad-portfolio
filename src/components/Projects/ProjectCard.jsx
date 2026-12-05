@@ -378,15 +378,16 @@ const GRAPHIC_CLASS = {
 
 export const ProjectCard = ({
   project: { title, description, skills, demo, source, featured, graphic },
+  reverse = false,
 }) => {
   const Graphic = GRAPHICS[graphic] || AgentGraphic;
   const graphicClass = GRAPHIC_CLASS[graphic] || "graphicAgent";
   return (
     <article
-      className={`${styles.container} ${featured ? styles.featured : ""}`}
+      className={`${styles.container} ${featured ? styles.featured : ""} ${reverse ? styles.reverse : ""}`}
     >
       <div
-        className={`${featured ? styles.featuredGraphic : styles.graphicWrap} ${styles[graphicClass]}`}
+        className={`${styles.graphicWrap} ${styles[graphicClass]}`}
       >
         {featured && <span className={styles.featuredBadge}>Featured</span>}
         <Graphic title={title} />
