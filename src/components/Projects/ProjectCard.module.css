@@ -1,9 +1,10 @@
 @import "../../vars.css";
 
+/* Wide card: graphic on one side, text on the other — every project. */
 .container {
   display: flex;
-  flex-direction: column;
-  height: 100%;
+  flex-direction: row;
+  align-items: stretch;
   border-radius: var(--radius-lg);
   background:
     linear-gradient(rgba(10, 13, 28, 0.92), rgba(10, 13, 28, 0.92)) padding-box,
@@ -15,6 +16,11 @@
     box-shadow 0.35s ease;
 }
 
+/* Alternate cards flip the graphic to the other side. */
+.reverse {
+  flex-direction: row-reverse;
+}
+
 .container:hover {
   transform: translateY(-8px);
   box-shadow:
@@ -22,11 +28,19 @@
     0 0 50px rgba(124, 92, 255, 0.18);
 }
 
-/* Header graphic wrapper — the background tint is per project */
+/* Graphic panel — the background tint is per project */
 .graphicWrap {
   position: relative;
+  flex: 0 0 46%;
+  display: flex;
+  align-items: center;
   overflow: hidden;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.reverse .graphicWrap {
+  border-right: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .graphicAgent {
@@ -75,12 +89,6 @@
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5), 0 0 60px rgba(124, 92, 255, 0.16);
 }
 
-.featuredGraphic {
-  position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
 .featuredBadge {
   position: absolute;
   top: 16px;
@@ -100,7 +108,8 @@
 .graphicSvg {
   display: block;
   width: 100%;
-  height: 200px;
+  height: 100%;
+  min-height: 260px;
 }
 
 /* --- AgentWorks: orbiting core --- */
@@ -362,8 +371,9 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 26px;
+  padding: 36px;
   flex: 1;
+  justify-content: center;
 }
 
 .title {
@@ -435,8 +445,29 @@
 }
 
 @media screen and (max-width: 830px) {
+  .container,
+  .reverse {
+    flex-direction: column;
+  }
+
+  .graphicWrap {
+    flex: none;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .reverse .graphicWrap {
+    border-left: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
   .graphicSvg {
-    height: 170px;
+    height: 200px;
+    min-height: 0;
+  }
+
+  .body {
+    padding: 26px;
   }
 }
 
