@@ -1,10 +1,13 @@
 @import "../../vars.css";
 
-/* Wide card: graphic on one side, text on the other — every project. */
+/* Wide card: graphic on one side, text on the other — every project.
+   Every card is the exact same size: fixed 420px height on desktop, so
+   no card is taller or shorter than the others. */
 .container {
   display: flex;
   flex-direction: row;
   align-items: stretch;
+  height: 420px;
   border-radius: var(--radius-lg);
   background:
     linear-gradient(rgba(10, 13, 28, 0.92), rgba(10, 13, 28, 0.92)) padding-box,
@@ -109,7 +112,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 260px;
+  min-height: 0;
 }
 
 /* --- AgentWorks: orbiting core --- */
@@ -367,13 +370,16 @@
   }
 }
 
+/* Text side — same size on every card, links pinned to the bottom so
+   every card's content lines up. */
 .body {
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding: 36px;
   flex: 1;
-  justify-content: center;
+  justify-content: flex-start;
+  min-width: 0;
 }
 
 .title {
@@ -383,7 +389,6 @@
 }
 
 .featured .title {
-  font-size: clamp(23px, 2.4vw, 28px);
   background: var(--gradient-text);
   -webkit-background-clip: text;
   background-clip: text;
@@ -396,7 +401,10 @@
   line-height: 1.65;
   color: var(--color-muted);
   font-family: var(--font-roboto);
-  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .skills {
@@ -405,6 +413,8 @@
   flex-wrap: wrap;
   gap: 8px;
   list-style: none;
+  min-height: 64px;
+  align-content: flex-start;
 }
 
 .skill {
@@ -420,7 +430,7 @@
 .links {
   display: flex;
   gap: 22px;
-  margin-top: 4px;
+  margin-top: auto;
 }
 
 .link {
@@ -448,6 +458,7 @@
   .container,
   .reverse {
     flex-direction: column;
+    height: auto;
   }
 
   .graphicWrap {
@@ -468,6 +479,14 @@
 
   .body {
     padding: 26px;
+  }
+
+  .description {
+    display: block;
+  }
+
+  .skills {
+    min-height: 0;
   }
 }
 

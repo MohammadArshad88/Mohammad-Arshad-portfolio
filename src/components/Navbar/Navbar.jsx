@@ -16,8 +16,8 @@ export const Navbar = () => {
 
   return (
     <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}>
-      <a className={styles.title} href="/">
-        Arshad<span className={styles.titleDot}>.</span>
+      <a className={styles.title} href="/" aria-label="Home">
+        <span className={styles.logoMark}>&lt;/&gt;</span>
       </a>
       <div className={styles.menu}>
         <img

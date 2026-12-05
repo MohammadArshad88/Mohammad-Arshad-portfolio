@@ -2,7 +2,7 @@
 
 .container {
   position: relative;
-  padding: 110px 6%;
+  padding: 64px 6%;
   z-index: 1;
 }
 
@@ -10,16 +10,16 @@
 .projects {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 28px;
   align-items: stretch;
 }
 
 @media screen and (max-width: 830px) {
   .container {
-    padding: 80px 5%;
+    padding: 48px 5%;
   }
 
   .projects {
-    gap: 28px;
+    gap: 24px;
   }
 }

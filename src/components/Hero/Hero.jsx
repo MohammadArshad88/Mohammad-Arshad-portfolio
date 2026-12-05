@@ -30,7 +30,7 @@ export const Hero = () => {
       <div className={styles.heroRow}>
         <div className={styles.content}>
           <Reveal>
-            <p className={styles.eyebrow}>Mohammad Arshad — Portfolio</p>
+            <p className={styles.eyebrow}>AI Agent &amp; Full-Stack Developer</p>
             <h1 className={styles.title}>
               Hi, I&apos;m <span className={styles.gradient}>Arshad</span>
             </h1>
@@ -66,17 +66,17 @@ export const Hero = () => {
             <span className={`${styles.orbitDot} ${styles.orbitDotTwo}`} />
             <span className={`${styles.orbitDot} ${styles.orbitDotThree}`} />
           </div>
-          <span className={`${styles.chip} ${styles.chipPlanner}`} aria-hidden="true">
-            Planner
+          <span className={`${styles.chip} ${styles.chipDesigner}`} aria-hidden="true">
+            Designer
           </span>
-          <span className={`${styles.chip} ${styles.chipRetrieval}`} aria-hidden="true">
-            Retrieval
+          <span className={`${styles.chip} ${styles.chipFrontend}`} aria-hidden="true">
+            Frontend Developer
           </span>
-          <span className={`${styles.chip} ${styles.chipExecutor}`} aria-hidden="true">
-            Executor
+          <span className={`${styles.chip} ${styles.chipBackend}`} aria-hidden="true">
+            Backend Developer
           </span>
-          <span className={`${styles.chip} ${styles.chipReviewer}`} aria-hidden="true">
-            Reviewer ✓
+          <span className={`${styles.chip} ${styles.chipAgent}`} aria-hidden="true">
+            AI Agent Developer
           </span>
           <div className={styles.bot} aria-hidden="true">
             <AgentBot />

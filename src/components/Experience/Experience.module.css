@@ -2,7 +2,7 @@
 
 .container {
   position: relative;
-  padding: 110px 6%;
+  padding: 64px 6%;
   z-index: 1;
 }
 
@@ -210,7 +210,7 @@
 
 @media screen and (max-width: 830px) {
   .container {
-    padding: 80px 5%;
+    padding: 48px 5%;
   }
 
   .content {

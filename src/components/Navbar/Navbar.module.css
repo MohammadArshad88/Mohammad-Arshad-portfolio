@@ -25,19 +25,32 @@
   border-bottom-color: var(--color-border);
 }
 
+/* Creative nameless mark — gradient code brackets, no name, no initials. */
 .title {
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
 }
 
-.titleDot {
+.logoMark {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: #fff;
   background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  border-radius: 12px;
+  padding: 9px 13px;
+  box-shadow: 0 8px 24px rgba(124, 92, 255, 0.4);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.title:hover .logoMark {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(124, 92, 255, 0.55);
 }
 
 .menu {

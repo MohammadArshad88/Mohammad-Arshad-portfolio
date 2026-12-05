@@ -2,8 +2,7 @@
 
 .container {
   position: relative;
-  min-height: 100vh;
-  padding: 140px 6% 60px;
+  padding: 120px 6% 40px;
   z-index: 1;
 }
 
@@ -164,7 +163,7 @@
   left: 12%;
 }
 
-/* Floating agent-flow chips around the avatar */
+/* Floating role chips around the avatar */
 .chip {
   position: absolute;
   z-index: 3;
@@ -182,25 +181,25 @@
   white-space: nowrap;
 }
 
-.chipPlanner {
+.chipDesigner {
   top: -8px;
   left: -30px;
 }
 
-.chipRetrieval {
+.chipFrontend {
   top: 32%;
   right: -52px;
   animation-delay: 0.9s;
   border-color: rgba(34, 211, 238, 0.5);
 }
 
-.chipExecutor {
+.chipBackend {
   bottom: 24%;
   left: -58px;
   animation-delay: 1.7s;
 }
 
-.chipReviewer {
+.chipAgent {
   bottom: -6px;
   right: -6px;
   animation-delay: 2.4s;
@@ -346,7 +345,7 @@
 
 @media screen and (max-width: 830px) {
   .container {
-    padding-top: 120px;
+    padding-top: 104px;
   }
 
   .heroRow {
@@ -359,15 +358,15 @@
     inset: -16px;
   }
 
-  .chipRetrieval {
+  .chipFrontend {
     right: -6px;
   }
 
-  .chipExecutor {
+  .chipBackend {
     left: -10px;
   }
 
-  .chipPlanner {
+  .chipDesigner {
     left: -6px;
   }
 
