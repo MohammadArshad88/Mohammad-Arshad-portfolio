@@ -113,6 +113,7 @@
 }
 
 .imageWrap {
+  position: relative;
   flex: 0 0 auto;
   z-index: 2;
 }
@@ -141,6 +142,113 @@
   display: block;
   width: min(420px, 78vw);
   border-radius: 24px;
+}
+
+/* Animated orbit ring around the photo */
+.orbit {
+  position: absolute;
+  inset: -34px -30px;
+  border: 1.5px dashed rgba(124, 92, 255, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: orbitSpin 24s linear infinite;
+}
+
+.orbitDot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gradient);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.9);
+}
+
+.orbitDotOne {
+  top: 6%;
+  left: 50%;
+}
+
+.orbitDotTwo {
+  top: 62%;
+  right: -2%;
+}
+
+.orbitDotThree {
+  bottom: 8%;
+  left: 12%;
+}
+
+/* Floating agent-flow chips around the photo */
+.chip {
+  position: absolute;
+  z-index: 3;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #eef2ff;
+  background: rgba(10, 14, 34, 0.85);
+  border: 1px solid rgba(124, 92, 255, 0.45);
+  border-radius: 999px;
+  padding: 8px 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  animation: chipFloat 5s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+.chipPlanner {
+  top: -18px;
+  left: -24px;
+}
+
+.chipRetrieval {
+  top: 34%;
+  right: -46px;
+  animation-delay: 0.9s;
+  border-color: rgba(34, 211, 238, 0.5);
+}
+
+.chipExecutor {
+  bottom: 22%;
+  left: -52px;
+  animation-delay: 1.7s;
+}
+
+.chipReviewer {
+  bottom: -16px;
+  right: -8px;
+  animation-delay: 2.4s;
+  border-color: rgba(34, 211, 238, 0.5);
+  color: #a5f3fc;
+}
+
+/* Little animated agent character, bottom corner of the photo */
+.bot {
+  position: absolute;
+  z-index: 3;
+  right: -18px;
+  bottom: 52px;
+  width: 76px;
+  height: 76px;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+  animation: botBob 3.4s ease-in-out infinite;
+}
+
+.botSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.botAntenna {
+  animation: antennaPulse 2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.botEyes {
+  animation: blink 4.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .topBlur {
@@ -239,6 +347,55 @@
   }
 }
 
+@keyframes orbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes chipFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes botBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@keyframes antennaPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.6;
+  }
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
 @media screen and (max-width: 830px) {
   .container {
     flex-direction: column-reverse;
@@ -249,5 +406,39 @@
 
   .scrollHint {
     display: none;
+  }
+
+  .orbit {
+    inset: -20px -14px;
+  }
+
+  .chipRetrieval {
+    right: -6px;
+  }
+
+  .chipExecutor {
+    left: -10px;
+  }
+
+  .chipPlanner {
+    left: -6px;
+  }
+
+  .bot {
+    width: 62px;
+    height: 62px;
+    right: -6px;
+    bottom: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit,
+  .chip,
+  .bot,
+  .botAntenna,
+  .botEyes,
+  .imageFrame {
+    animation: none;
   }
 }
